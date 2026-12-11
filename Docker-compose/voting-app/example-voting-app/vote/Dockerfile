@@ -1,5 +1,5 @@
 FROM python:3.11.18-alpine3.25@sha256:ba1173be64ff0075e656f190915238f68698a6586d20def3dcd7fd8e6c859542 AS base
-ENV python:3.11.18-alpine3.25@sha256:ba1173be64ff0075e656f190915238f68698a6586d20def3dcd7fd8e6c859542DONTWRITEBYTECODE=1
+ENV PYTHONDONTWRITEBYTECODE=1
 RUN apk upgrade --no-cache && \
     addgroup -g 10001 app && \
     adduser -D -H -u 10001 -G app -s /sbin/nologin app
