@@ -142,7 +142,13 @@ def image_record(ref, build=None):
               'os': info['Os'], 'repo_digests': info.get('RepoDigests') or [], 'size': info['Size'],
               'runtime_user': info['Config'].get('User', ''), 'diff_ids': info['RootFS']['Layers'],
               'engine_descriptor': descriptor}
-    if build is not None:
+    if build is not None and 'containerimage.descriptor' not in build:
+        # The classic (non-containerd) image store reports only the image config digest.
+        config = build['containerimage.config.digest']
+        assert build['containerimage.digest'] == config == info['Id']
+        record.update(configuration_digest=config, export_digest=config,
+                      platform_manifest=None, index_digest=None)
+    elif build is not None:
         output = build['containerimage.digest']
         media_type = build['containerimage.descriptor']['mediaType']
         assert build['containerimage.descriptor']['digest'] == output
