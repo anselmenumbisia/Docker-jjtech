@@ -11,7 +11,8 @@ EXPOSE 80
 FROM base AS dev
 RUN pip install --no-cache-dir watchdog==7.1.1
 USER 10001:10001
-CMD ["python", "app.py"]
+# Reload on source changes without enabling the Werkzeug debugger.
+CMD ["flask", "--app", "app", "run", "--host=0.0.0.0", "--port=80", "--reload"]
 
 FROM base AS final
 COPY app.py queue_admin.py ./
